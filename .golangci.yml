@@ -1,0 +1,69 @@
+version: "2"
+run:
+  modules-download-mode: readonly
+  relative-path-mode: gomod
+linters:
+  default: none
+  enable:
+    - durationcheck
+    - errcheck
+    - errorlint
+    - godoclint
+    - godot
+    - govet
+    - ineffassign
+    - nolintlint
+    - recvcheck
+    - revive
+    - staticcheck
+    - thelper
+    - unused
+  settings:
+    errcheck:
+      check-blank: true
+      # Closing a socket loses no data the program could recover, so its error has no use.
+      exclude-functions:
+        - (net.Conn).Close
+        - (net.Listener).Close
+    errorlint:
+      errorf: false
+    godoclint:
+      default: basic
+      enable: [require-pkg-doc, require-doc, start-with-name, single-pkg-doc]
+    godot:
+      scope: declarations
+      period: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      enable-default-rules: false
+      rules:
+        - name: context-as-argument
+        - name: dot-imports
+        - name: import-alias-naming
+        - name: indent-error-flow
+        - name: package-naming
+          exclude: ["**/*_test.go"]
+          arguments:
+            - skip-collision-with-common-std: true
+        - name: receiver-naming
+        - name: superfluous-else
+    thelper:
+      test:
+        first: true
+        begin: true
+        name: false
+  exclusions:
+    generated: strict
+    rules:
+      - path: _test\.go$
+        linters: [godoclint, godot]
+formatters:
+  enable: [gofmt, goimports]
+  settings:
+    gofmt:
+      simplify: false
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
