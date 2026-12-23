@@ -1,0 +1,36 @@
+name: Bug report
+description: Report behavior that differs from the documentation.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        To report a security vulnerability, don't open an issue. Follow the
+        [security policy](https://github.com/thirathawat/event-broker/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include how you start the broker, the client and its settings, and the log.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: To find the version, run `go version -m $(which event-broker)` and copy the `mod` line.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: macOS 27.3 on arm64
+    validations:
+      required: true
