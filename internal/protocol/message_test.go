@@ -17,9 +17,12 @@ var messages = map[string]Message{
 		Topics:          []ProduceTopic{{Name: "orders", Partitions: []ProducePartition{{Index: 2, Records: []byte{1, 2, 3}}}}},
 	},
 	"ProduceResponse": &ProduceResponse{
-		Topics: []ProducedTopic{{Name: "orders", Partitions: []ProducedPartition{
-			{Index: 2, Error: MessageTooLarge, BaseOffset: 77, LogStartOffset: 5, ErrorMessage: new("too large")},
-		}}},
+		Topics: []ProducedTopic{{
+			Name: "orders",
+			Partitions: []ProducedPartition{
+				{Index: 2, Error: MessageTooLarge, BaseOffset: 77, LogStartOffset: 5, ErrorMessage: new("too large")},
+			},
+		}},
 	},
 	"FetchRequest": &FetchRequest{
 		MaxWaitMs: 500,
@@ -28,17 +31,23 @@ var messages = map[string]Message{
 		Topics:    []FetchTopic{{Name: "orders", Partitions: []FetchPartition{{Index: 2, Offset: 77, MaxBytes: 900}}}},
 	},
 	"FetchResponse": &FetchResponse{
-		Topics: []FetchedTopic{{Name: "orders", Partitions: []FetchedPartition{
-			{Index: 2, Error: OffsetOutOfRange, HighWatermark: 80, LogStartOffset: 5, Records: []byte{1, 2, 3}},
-		}}},
+		Topics: []FetchedTopic{{
+			Name: "orders",
+			Partitions: []FetchedPartition{
+				{Index: 2, Error: OffsetOutOfRange, HighWatermark: 80, LogStartOffset: 5, Records: []byte{1, 2, 3}},
+			},
+		}},
 	},
 	"ListOffsetsRequest": &ListOffsetsRequest{
 		Topics: []ListOffsetsTopic{{Name: "orders", Partitions: []ListOffsetsPartition{{Index: 2, Timestamp: EarliestTimestamp}}}},
 	},
 	"ListOffsetsResponse": &ListOffsetsResponse{
-		Topics: []ListedTopic{{Name: "orders", Partitions: []ListedPartition{
-			{Index: 2, Error: UnknownTopicOrPartition, Timestamp: 1700000000000, Offset: 77},
-		}}},
+		Topics: []ListedTopic{{
+			Name: "orders",
+			Partitions: []ListedPartition{
+				{Index: 2, Error: UnknownTopicOrPartition, Timestamp: 1700000000000, Offset: 77},
+			},
+		}},
 	},
 	"MetadataRequest": &MetadataRequest{Topics: []string{"orders"}, AllowTopicCreation: true},
 	"MetadataResponse": &MetadataResponse{
@@ -50,9 +59,12 @@ var messages = map[string]Message{
 		GroupID:    "g",
 		Generation: 4,
 		MemberID:   "m",
-		Topics: []OffsetCommitTopic{{Name: "orders", Partitions: []OffsetCommitPartition{
-			{Index: 2, Offset: 77, LeaderEpoch: -1, Metadata: new("note")},
-		}}},
+		Topics: []OffsetCommitTopic{{
+			Name: "orders",
+			Partitions: []OffsetCommitPartition{
+				{Index: 2, Offset: 77, LeaderEpoch: -1, Metadata: new("note")},
+			},
+		}},
 	},
 	"OffsetCommitResponse": &OffsetCommitResponse{
 		Topics: []CommittedTopic{{Name: "orders", Partitions: []CommittedPartition{{Index: 2, Error: UnknownMemberID}}}},
@@ -62,14 +74,19 @@ var messages = map[string]Message{
 		Topics:  []OffsetFetchTopic{{Name: "orders", Partitions: []int32{2, 3}}},
 	},
 	"OffsetFetchResponse": &OffsetFetchResponse{
-		Topics: []FetchedOffsetsTopic{{Name: "orders", Partitions: []FetchedOffset{
-			{Index: 2, Offset: 77, LeaderEpoch: -1, Metadata: new("note"), Error: UnknownTopicOrPartition},
-		}}},
+		Topics: []FetchedOffsetsTopic{{
+			Name: "orders",
+			Partitions: []FetchedOffset{
+				{Index: 2, Offset: 77, LeaderEpoch: -1, Metadata: new("note"), Error: UnknownTopicOrPartition},
+			},
+		}},
 		Error: InvalidGroupID,
 	},
 	"FindCoordinatorRequest": &FindCoordinatorRequest{Key: "g", KeyType: TransactionCoordinator},
 	"FindCoordinatorResponse": &FindCoordinatorResponse{
-		Error: InvalidRequest, ErrorMessage: new("no"), Broker: Broker{ID: 1, Host: "broker.example", Port: 9092},
+		Error:        InvalidRequest,
+		ErrorMessage: new("no"),
+		Broker:       Broker{ID: 1, Host: "broker.example", Port: 9092},
 	},
 	"JoinGroupRequest": &JoinGroupRequest{
 		GroupID:            "g",
@@ -92,11 +109,15 @@ var messages = map[string]Message{
 	"LeaveGroupRequest":  &LeaveGroupRequest{GroupID: "g", MemberID: "m"},
 	"LeaveGroupResponse": &LeaveGroupResponse{Error: UnknownMemberID},
 	"SyncGroupRequest": &SyncGroupRequest{
-		GroupID: "g", Generation: 4, MemberID: "m", Assignments: []GroupAssignment{{MemberID: "m", Assignment: []byte{3, 4}}},
+		GroupID:     "g",
+		Generation:  4,
+		MemberID:    "m",
+		Assignments: []GroupAssignment{{MemberID: "m", Assignment: []byte{3, 4}}},
 	},
 	"SyncGroupResponse": &SyncGroupResponse{Error: RebalanceInProgress, Assignment: []byte{3, 4}},
 	"ApiVersionsResponse": &APIVersionsResponse{
-		Error: UnsupportedVersion, APIs: []APIVersions{{Key: APIVersionsKey, Min: 0, Max: 3}},
+		Error: UnsupportedVersion,
+		APIs:  []APIVersions{{Key: APIVersionsKey, Min: 0, Max: 3}},
 	},
 	"CreateTopicsRequest": &CreateTopicsRequest{
 		Topics: []NewTopic{{

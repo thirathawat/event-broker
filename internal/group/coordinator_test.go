@@ -107,8 +107,11 @@ func TestFirstMemberLeadsTheGroup(t *testing.T) {
 		}
 		id := got.MemberID
 		want := Generation{
-			Number: 1, Protocol: "range", LeaderID: id, MemberID: id,
-			Members: []Member{{ID: id, Metadata: []byte("topics for range")}},
+			Number:   1,
+			Protocol: "range",
+			LeaderID: id,
+			MemberID: id,
+			Members:  []Member{{ID: id, Metadata: []byte("topics for range")}},
 		}
 		if id == "" || !reflect.DeepEqual(got.Generation, want) {
 			t.Errorf("Join = %+v, want %+v", got.Generation, want)

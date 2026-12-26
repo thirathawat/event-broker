@@ -138,9 +138,12 @@ func metadata(t *testing.T, conn net.Conn, topics ...string) protocol.MetadataRe
 func produce(t *testing.T, conn net.Conn, value string) protocol.ProducedPartition {
 	t.Helper()
 	records := recordtest.Batch{Values: []string{value}}.Encode()
-	request := &protocol.ProduceRequest{Acks: 1, Topics: []protocol.ProduceTopic{
-		{Name: "orders", Partitions: []protocol.ProducePartition{{Records: records}}},
-	}}
+	request := &protocol.ProduceRequest{
+		Acks: 1,
+		Topics: []protocol.ProduceTopic{
+			{Name: "orders", Partitions: []protocol.ProducePartition{{Records: records}}},
+		},
+	}
 	var response protocol.ProduceResponse
 	call(t, conn, protocol.ProduceKey, 8, request, &response)
 	return response.Topics[0].Partitions[0]
@@ -174,9 +177,13 @@ func TestDataSurvivesKill(t *testing.T) {
 			t.Fatalf("produce = %+v, want offset %d", got, i)
 		}
 	}
-	commit := &protocol.OffsetCommitRequest{GroupID: "g", Generation: -1, Topics: []protocol.OffsetCommitTopic{
-		{Name: "orders", Partitions: []protocol.OffsetCommitPartition{{Offset: 7}}},
-	}}
+	commit := &protocol.OffsetCommitRequest{
+		GroupID:    "g",
+		Generation: -1,
+		Topics: []protocol.OffsetCommitTopic{
+			{Name: "orders", Partitions: []protocol.OffsetCommitPartition{{Offset: 7}}},
+		},
+	}
 	var committed protocol.OffsetCommitResponse
 	call(t, conn, protocol.OffsetCommitKey, 6, commit, &committed)
 	if got := committed.Topics[0].Partitions[0].Error; got != protocol.NoError {
@@ -190,9 +197,12 @@ func TestDataSurvivesKill(t *testing.T) {
 	}
 
 	conn = startProcess(t, dir).connect(t)
-	fetch := &protocol.FetchRequest{MaxBytes: 1 << 20, Topics: []protocol.FetchTopic{
-		{Name: "orders", Partitions: []protocol.FetchPartition{{MaxBytes: 1 << 20}}},
-	}}
+	fetch := &protocol.FetchRequest{
+		MaxBytes: 1 << 20,
+		Topics: []protocol.FetchTopic{
+			{Name: "orders", Partitions: []protocol.FetchPartition{{MaxBytes: 1 << 20}}},
+		},
+	}
 	var fetched protocol.FetchResponse
 	call(t, conn, protocol.FetchKey, 11, fetch, &fetched)
 	records := recordtest.Records(t, fetched.Topics[0].Partitions[0].Records)
@@ -312,12 +322,16 @@ func TestParseConfig(t *testing.T) {
 		want      config
 	}{
 		"defaults": {nil, config{
-			listen: "127.0.0.1:9092", dir: "event-data", storage: storage.Options{Sync: storage.EverySecond, Retention: 7 * 24 * time.Hour},
+			listen:  "127.0.0.1:9092",
+			dir:     "event-data",
+			storage: storage.Options{Sync: storage.EverySecond, Retention: 7 * 24 * time.Hour},
 		}},
 		"all": {
 			[]string{"-listen", ":1", "-advertise", "broker.example:2", "-dir", "d", "-sync", "always", "-retention", "0"},
 			config{
-				listen: ":1", dir: "d", storage: storage.Options{Sync: storage.Always},
+				listen:     ":1",
+				dir:        "d",
+				storage:    storage.Options{Sync: storage.Always},
 				advertised: &protocol.Broker{ID: brokerID, Host: "broker.example", Port: 2},
 			},
 		},

@@ -161,5 +161,10 @@ func describeOffset(index int32, offset group.Offset) protocol.FetchedOffset {
 	if metadata == nil {
 		metadata = new("") // As in Kafka.
 	}
-	return protocol.FetchedOffset{Index: index, Offset: offset.Offset, LeaderEpoch: offset.LeaderEpoch, Metadata: metadata}
+	return protocol.FetchedOffset{
+		Index:       index,
+		Offset:      offset.Offset,
+		LeaderEpoch: offset.LeaderEpoch,
+		Metadata:    metadata,
+	}
 }

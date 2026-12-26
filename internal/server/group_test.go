@@ -23,8 +23,11 @@ func TestGroupLifecycle(t *testing.T) {
 	c.call(t, protocol.JoinGroupKey, 4, joinRequest(""), &joined)
 	id := joined.MemberID
 	check(t, "join", joined, protocol.JoinGroupResponse{
-		Generation: 1, Protocol: "range", LeaderID: id, MemberID: id,
-		Members: []protocol.GroupMember{{ID: id, Metadata: []byte("topics")}},
+		Generation: 1,
+		Protocol:   "range",
+		LeaderID:   id,
+		MemberID:   id,
+		Members:    []protocol.GroupMember{{ID: id, Metadata: []byte("topics")}},
 	})
 
 	var synced protocol.SyncGroupResponse
@@ -62,7 +65,10 @@ func TestGroupErrors(t *testing.T) {
 		var got protocol.JoinGroupResponse
 		c.call(t, protocol.JoinGroupKey, 4, test.request, &got)
 		check(t, name, got, protocol.JoinGroupResponse{
-			Error: test.want, Generation: -1, MemberID: test.request.MemberID, Members: []protocol.GroupMember{},
+			Error:      test.want,
+			Generation: -1,
+			MemberID:   test.request.MemberID,
+			Members:    []protocol.GroupMember{},
 		})
 	}
 
@@ -87,9 +93,12 @@ func TestCommitAndFetchOffsets(t *testing.T) {
 	s.createTopic(t, "payments", 1)
 	note := new("note")
 	request := commitRequest(
-		protocol.OffsetCommitTopic{Name: "orders", Partitions: []protocol.OffsetCommitPartition{
-			{Index: 1, Offset: 7, LeaderEpoch: 0, Metadata: note}, {Index: 2, Offset: 1},
-		}},
+		protocol.OffsetCommitTopic{
+			Name: "orders",
+			Partitions: []protocol.OffsetCommitPartition{
+				{Index: 1, Offset: 7, LeaderEpoch: 0, Metadata: note}, {Index: 2, Offset: 1},
+			},
+		},
 		protocol.OffsetCommitTopic{Name: "other", Partitions: []protocol.OffsetCommitPartition{{Index: 0, Offset: 1}}},
 		protocol.OffsetCommitTopic{Name: "payments", Partitions: []protocol.OffsetCommitPartition{{Index: 0, Offset: 3}}},
 	)
