@@ -57,7 +57,10 @@ func (s *Server) readRecords(r *protocol.FetchRequest) (response *protocol.Fetch
 			}
 			if err != nil {
 				fetched.Partitions = append(fetched.Partitions, protocol.FetchedPartition{
-					Index: p.Index, Error: s.errorCode(err), HighWatermark: -1, LogStartOffset: -1,
+					Index:          p.Index,
+					Error:          s.errorCode(err),
+					HighWatermark:  -1,
+					LogStartOffset: -1,
 				})
 				isReady = true
 				continue
@@ -72,7 +75,10 @@ func (s *Server) readRecords(r *protocol.FetchRequest) (response *protocol.Fetch
 			isReady = isReady || isCut || isFull
 			start, end := partition.Offsets()
 			fetched.Partitions = append(fetched.Partitions, protocol.FetchedPartition{
-				Index: p.Index, HighWatermark: end, LogStartOffset: start, Records: records,
+				Index:          p.Index,
+				HighWatermark:  end,
+				LogStartOffset: start,
+				Records:        records,
 			})
 		}
 		response.Topics = append(response.Topics, fetched)
@@ -90,7 +96,10 @@ func (s *Server) listOffsets(r *protocol.ListOffsetsRequest) *protocol.ListOffse
 				found = noOffset
 			}
 			listed.Partitions = append(listed.Partitions, protocol.ListedPartition{
-				Index: p.Index, Error: s.errorCode(err), Timestamp: found.Timestamp, Offset: found.Offset,
+				Index:     p.Index,
+				Error:     s.errorCode(err),
+				Timestamp: found.Timestamp,
+				Offset:    found.Offset,
 			})
 		}
 		response.Topics = append(response.Topics, listed)

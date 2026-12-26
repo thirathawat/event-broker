@@ -14,9 +14,12 @@ import (
 )
 
 func produceRequest(topic string, partition int32, acks int16, records []byte) *protocol.ProduceRequest {
-	return &protocol.ProduceRequest{Acks: acks, Topics: []protocol.ProduceTopic{
-		{Name: topic, Partitions: []protocol.ProducePartition{{Index: partition, Records: records}}},
-	}}
+	return &protocol.ProduceRequest{
+		Acks: acks,
+		Topics: []protocol.ProduceTopic{
+			{Name: topic, Partitions: []protocol.ProducePartition{{Index: partition, Records: records}}},
+		},
+	}
 }
 
 // produce sends records and returns the result.
